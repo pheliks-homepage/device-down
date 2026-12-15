@@ -8,14 +8,37 @@
 				<td><img src="label.gif" class="label"></td>
 			</tr>
 			<tr>
-				<td><h1>Status: - <font color="#FF0000">offline</font> -</h1></td>
+				<td><div id="status-div" style="color: red; font-weight: bold;">Status: OFFLINE (Prüfe Verbindung...)</div></td>
 			</tr>
 			<tr>
 				<td><h3><strong>Der Gerät braucht eine Pause!</strong></h3></td>
 			</tr>
 		</table>
+		<script>
+			const statusDiv = document.getElementById("status-div");
+			const checkImageUrl = "https://pheliks-homepage.ddnsfree.com/images/label.gif";
+			const mainPageUrl = "https://pheliks-homepage.ddnsfree.com";
+			function checkServerStatus() {
+				const img = new Image();
+				img.src = checkImageUrl + "?t=" + new Date().getTime();
+				img.onload = function() {
+					statusDiv.innerHTML = "Status: ONLINE! Leite weiter...";
+					statusDiv.style.color = "green";
+					setTimeout(() => {
+						window.location.href = mainPageUrl;
+					}, 4000);
+				};
+				img.onerror = function() {
+					// Bild konnte nicht geladen werden -> Weiterhin OFFLINE
+					const now = new Date().toLocaleTimeString();
+					statusDiv.innerHTML = `Status: OFFLINE (Zuletzt geprüft: ${now})`;
+					statusDiv.style.color = "red";
+				};
+			}
+			checkServerStatus();
+			setInterval(checkServerStatus, 10000);
+		</script>
 		<style>
-			
 			body {
 				align-items: center;
 				background-color: #DDDDDD;
@@ -27,7 +50,6 @@
 				margin: 20;
 				min-height: 100vh;
 			}
-			
 			.label {
 				align-items: center;
 				background-color: #FFFFFF;
@@ -38,19 +60,16 @@
 				max-width: 100%;
 				width: 100%;
 			}
-			
 			table {
 				border-collapse: separate;
 				border-spacing: 8px;
 			}
-
 			th, td {
 				align-items: center;
 				display: flex;
 				flex-direction: column;
 				padding: 10px;
 			}
-
 		</style>
 	</body>
 </html>
