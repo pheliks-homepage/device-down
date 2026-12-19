@@ -1,89 +1,119 @@
-<html>
-	<head>
-		<title>Pheliks-Homepage</title>
-	</head>
-	<body>
-		<table class="table">
-			<tr>
-				<td><img src="label.gif" class="label"></td>
-			</tr>
-			<tr>
-				<td><div id="status-div" style="color: red; font-weight: bold;">Status: OFFLINE (Prüfe Verbindung...)</div></td>
-			</tr>
-			<tr>
-				<td><h3><strong>Der Gerät braucht eine Pause!</strong></h3></td>
-			</tr>
-		</table>
-		<script>
-			const statusDiv = document.getElementById("status-div");
-			const checkImageUrl = "https://pheliks-homepage.ddnsfree.com/images/label.gif";
-			const mainPageUrl = "https://pheliks-homepage.ddnsfree.com";
-			let checkInterval;
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <!-- Wichtig für Mobilgeräte: Passt die Skalierung an die Bildschirmbreite an -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pheliks-Homepage</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-			function checkServerStatus() {
-				const img = new Image();
-				img.src = checkImageUrl + "?t=" + new Date().getTime();
-				
-				img.onload = function() {
-					clearInterval(checkInterval);
-					
-					let secondsLeft = 3;
-					statusDiv.style.color = "green";
-					statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
+        body {
+            align-items: center;
+            background-color: #DDDDDD;
+            display: flex;
+            flex-direction: column;
+            font-family: "Tahoma", "DejaVu Sans", "Liberation Sans", sans-serif;
+            font-size: 16px; /* Besser lesbar auf Mobilgeräten */
+            justify-content: center;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
 
-					const countdown = setInterval(() => {
-						secondsLeft--;
-						if (secondsLeft > 0) {
-							statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
-						} else {
-							clearInterval(countdown);
-							window.location.href = mainPageUrl;
-						}
-					}, 1000);
-				};
+        /* Moderner Container statt einer Layout-Tabelle */
+        .container {
+            background-color: #EEEEEE;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            max-width: 650px; /* Begrenzt die Breite auf großen Desktop-Monitoren */
+            padding: 24px;
+            width: 100%; /* Nutzt auf Handys die volle verfügbare Breite */
+        }
 
-				img.onerror = function() {
-					const now = new Date().toLocaleTimeString();
-					statusDiv.innerHTML = `Status: OFFLINE (Zuletzt geprüft: ${now})`;
-					statusDiv.style.color = "red";
-				};
-			}
+        .label {
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            height: auto;
+            max-width: 100%;
+            padding: 10px;
+            width: auto;
+        }
 
-			checkServerStatus();
-			checkInterval = setInterval(checkServerStatus, 10000);
-		</script>
-		<style>
-			body {
-				align-items: center;
-				background-color: #DDDDDD;
-				display: flex;
-				flex-direction: column;
-				font-family: "Tahoma", "DejaVu Sans", "Liberation Sans";
-				font-size: 13px;
-				gap: 20px;
-				margin: 20px;
-				min-height: 100vh;
-			}
-			.label {
-				align-items: center;
-				background-color: #FFFFFF;
-				border-radius: 10px;
-				display: flex;
-				flex-direction: column;
-				height: auto;
-				max-width: 100%;
-				width: 100%;
-			}
-			table {
-				border-collapse: separate;
-				border-spacing: 8px;
-			}
-			th, td {
-				align-items: center;
-				display: flex;
-				flex-direction: column;
-				padding: 10px;
-			}
-		</style>
-	</body>
+        #status-div {
+            color: red;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        /* Anpassungen speziell für sehr kleine Bildschirme (Smartphones) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+            h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="label.gif" alt="Pheliks Homepage Banner" class="label">
+        <div id="status-div">Status: OFFLINE (Prüfe Verbindung...)</div>
+        <h3><strong>Der Gerät braucht eine Pause!</strong></h3>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById("status-div");
+        const checkImageUrl = "https://pheliks-homepage.ddnsfree.com/images/label.gif";
+        const mainPageUrl = "https://pheliks-homepage.ddnsfree.com";
+        let checkInterval;
+
+        function checkServerStatus() {
+            const img = new Image();
+            img.src = checkImageUrl + "?t=" + new Date().getTime();
+            
+            img.onload = function() {
+                clearInterval(checkInterval);
+                
+                let secondsLeft = 3;
+                statusDiv.style.color = "green";
+                statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
+
+                const countdown = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft > 0) {
+                        statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
+                    } else {
+                        clearInterval(countdown);
+                        window.location.href = mainPageUrl;
+                    }
+                }, 1000);
+            };
+
+            img.onerror = function() {
+                const now = new Date().toLocaleTimeString();
+                statusDiv.innerHTML = `Status: OFFLINE (Zuletzt geprüft: ${now})`;
+                statusDiv.style.color = "red";
+            };
+        }
+
+        checkServerStatus();
+        checkInterval = setInterval(checkServerStatus, 10000);
+    </script>
+</body>
 </html>
