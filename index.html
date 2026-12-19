@@ -18,25 +18,39 @@
 			const statusDiv = document.getElementById("status-div");
 			const checkImageUrl = "https://pheliks-homepage.ddnsfree.com/images/label.gif";
 			const mainPageUrl = "https://pheliks-homepage.ddnsfree.com";
+			let checkInterval;
+
 			function checkServerStatus() {
 				const img = new Image();
 				img.src = checkImageUrl + "?t=" + new Date().getTime();
+				
 				img.onload = function() {
-					statusDiv.innerHTML = "Status: ONLINE! Leite weiter...";
+					clearInterval(checkInterval);
+					
+					let secondsLeft = 3;
 					statusDiv.style.color = "green";
-					setTimeout(() => {
-						window.location.href = mainPageUrl;
-					}, 4000);
+					statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
+
+					const countdown = setInterval(() => {
+						secondsLeft--;
+						if (secondsLeft > 0) {
+							statusDiv.innerHTML = `Status: ONLINE! Weiterleitung in ${secondsLeft} Sekunden...`;
+						} else {
+							clearInterval(countdown);
+							window.location.href = mainPageUrl;
+						}
+					}, 1000);
 				};
+
 				img.onerror = function() {
-					// Bild konnte nicht geladen werden -> Weiterhin OFFLINE
 					const now = new Date().toLocaleTimeString();
 					statusDiv.innerHTML = `Status: OFFLINE (Zuletzt geprüft: ${now})`;
 					statusDiv.style.color = "red";
 				};
 			}
+
 			checkServerStatus();
-			setInterval(checkServerStatus, 10000);
+			checkInterval = setInterval(checkServerStatus, 10000);
 		</script>
 		<style>
 			body {
@@ -47,7 +61,7 @@
 				font-family: "Tahoma", "DejaVu Sans", "Liberation Sans";
 				font-size: 13px;
 				gap: 20px;
-				margin: 20;
+				margin: 20px;
 				min-height: 100vh;
 			}
 			.label {
